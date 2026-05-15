@@ -4,7 +4,6 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Toaster } from '@/components/ui/sonner'
 import { toast } from 'sonner'
-import { supabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 
 const LAUNCH_DATE = new Date('2026-09-01T00:00:00Z')
@@ -62,16 +61,11 @@ export default function App() {
     e.preventDefault()
     if (!email.trim()) return
     setLoading(true)
-    const { error } = await supabase.from('waitlist').insert({ email: email.trim(), name: name.trim() })
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 800))
+    
     setLoading(false)
-    if (error) {
-      if (error.code === '23505') {
-        toast.info("You're already on the list!", { description: "We'll notify you when we launch." })
-      } else {
-        toast.error('Something went wrong', { description: 'Please try again later.' })
-      }
-      return
-    }
     setSubmitted(true)
     toast.success("You're on the list!", { description: "We'll reach out as soon as we launch." })
     setEmail('')
